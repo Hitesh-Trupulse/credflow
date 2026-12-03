@@ -25,13 +25,79 @@ function formatDate(value) {
 
 function getSlug(blog) {
   const customURL = blog?.customURL || blog?.data?.customURL;
-  if (customURL?.length > 3) return customURL;
+  if (customURL?.trim().length > 3) return customURL.trim();
   const title = blog?.title || blog?.data?.title || "";
   return title
     .toLowerCase()
     .replace(/[^a-zA-Z ]/g, "")
     .split(" ")
     .join("-");
+}
+
+function normalizeSlug(value) {
+  let slug = String(value || "").trim();
+  if (/^https?:\/\//i.test(slug)) {
+    try {
+      slug = new URL(slug).pathname;
+    } catch {
+      /* keep the raw value */
+    }
+  }
+  slug = slug.split("?")[0].split("#")[0].replace(/^\/+|\/+$/g, "");
+  const info = slug.match(/(?:^|\/)resources\/info\/([^/]+)$/i);
+  if (info) slug = info[1];
+  return slug.toLowerCase();
+}
+
+function normalizeTitle(value) {
+  return String(value || "")
+    .replace(/&amp;/gi, "&")
+    .replace(/[\u2010-\u2015]/g, "-")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ");
+}
+
+const GUIDE_LINKS = {
+  "credentialing-terms": "/credentialing-terms",
+  "caqh-credentialing-services": "/caqh-credentialing-enrollment",
+  "medical-credentialing-services": "/choosing-credentialing-software",
+  "delegated-vs-non-delegated-credentialing": "/delegated-vs-non-delegated",
+  "payer-enrollment-credentialing-specialist": "/payer-enrollment-roles",
+  "provider-enrollment-credentialing-services": "/provider-enrollment-guide",
+  "medicare-medicaid-credentialing": "/medicaid-provider-enrollment",
+  "speciality-credentialing-services": "/specialty-credentialing-services",
+  "certified-provider-credentialing-specialist": "/credentialing-specialist-role",
+  "caqh-credentialing-enrollment": "/caqh-credentialing-enrollment",
+  "choosing-credentialing-software": "/choosing-credentialing-software",
+  "delegated-vs-non-delegated": "/delegated-vs-non-delegated",
+  "payer-enrollment-roles": "/payer-enrollment-roles",
+  "provider-enrollment-guide": "/provider-enrollment-guide",
+  "medicaid-provider-enrollment": "/medicaid-provider-enrollment",
+  "specialty-credentialing-services": "/specialty-credentialing-services",
+  "credentialing-specialist-role": "/credentialing-specialist-role",
+};
+
+const GUIDE_TITLES = {
+  "healthcare credentialing terms: a practical guide for providers": "/credentialing-terms",
+  "how caqh credentialing really fits into provider enrollment & compliance": "/caqh-credentialing-enrollment",
+  "medical credentialing services - how to choose the right credentialing software": "/choosing-credentialing-software",
+  "delegated vs. non-delegated credentialing - comparison and requirement": "/delegated-vs-non-delegated",
+  "payer enrollment vs medical credentialing specialist: which job is actually harder?": "/payer-enrollment-roles",
+  "provider enrollment and credentialing services - step-by-step guide": "/provider-enrollment-guide",
+  "medicaid provider enrollment - a practical guide": "/medicaid-provider-enrollment",
+  "speciality credentialing services - dental, mental, physician, and more": "/specialty-credentialing-services",
+  "specialty credentialing services - dental, mental, physician, and more": "/specialty-credentialing-services",
+  "certified provider credentialing specialist: how the role evolved": "/credentialing-specialist-role",
+};
+
+function guideHref(blog) {
+  const raw = getSlug(blog);
+  const slug = normalizeSlug(raw);
+  if (GUIDE_LINKS[slug]) return GUIDE_LINKS[slug];
+  const title = normalizeTitle(blog?.title || blog?.data?.title || "");
+  if (GUIDE_TITLES[title]) return GUIDE_TITLES[title];
+  return `/resources/info/${raw}`;
 }
 
 function previewText(blog) {
@@ -156,7 +222,7 @@ export default function ResourcesLibrary() {
                 <Link
                   key={blog.id || getSlug(blog)}
                   className="rcard rev in"
-                  href={`/resources/info/${getSlug(blog)}`}
+                  href={guideHref(blog)}
                   data-cta-id="resources-article-card"
                   data-cta-location="resources-grid"
                 >
