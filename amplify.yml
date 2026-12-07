@@ -1,0 +1,21 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm ci
+    build:
+      commands:
+        # Amplify injects console env vars into the build, not the Next.js server.
+        # Next.js loads .env.production when the server handles a request.
+        - env | grep -e '^ZAPIER_WEBHOOK_URL=' >> .env.production
+        - env | grep -e '^ZAPIER_LEAD_TOKEN=' >> .env.production || true
+        - npm run build
+  artifacts:
+    baseDirectory: .next
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
+      - .next/cache/**/*
