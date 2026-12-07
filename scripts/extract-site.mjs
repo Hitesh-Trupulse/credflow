@@ -254,3 +254,4 @@ for (const [slug, body] of Object.entries(pages)) {
   console.log(slug, body.length, body.slice(0, 60).replace(/\s+/g, " "), "...", body.slice(-40).replace(/\s+/g, " "));
 }
 console.log("css", css.length, "header", headerHtml.includes('href="/"'), "footer form", footerHtml.includes("nl-form"));
+//
