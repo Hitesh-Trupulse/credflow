@@ -42,17 +42,6 @@ export default function PreviewPage({ posts }) {
         isPublished: !post.data.isPublished,
       })
 
-      // Optional: Notify Zapier if publishing
-      if (!post.data.isPublished) {
-        await fetch('https://hooks.zapier.com/hooks/catch/14238222/3t7o2n2/', {
-          method: 'POST',
-          body: JSON.stringify({
-            ...post.data,
-            isPublished: true,
-          }),
-        })
-      }
-
       alert(`Blog ${!post.data.isPublished ? 'Published' : 'Unpublished'} Successfully`)
       router.push('/resources/dashboard')
     } catch (err) {

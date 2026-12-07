@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from "react";
 import { ClipboardCheck, FileText, Send } from "lucide-react";
 import { readAttribution } from "@/components/AttributionCapture";
 import SchedulingModal from "@/components/SchedulingModal";
+import { postLead } from "@/lib/leadSubmit";
 
 const pushDataLayer = (payload) => {
   if (typeof window === "undefined") return;
@@ -64,55 +65,34 @@ export default function LeadContactForm({
       const firstTouch = readAttribution("cf_attr_first");
       const lastTouch = readAttribution("cf_attr_last");
 
-      const payload = new FormData();
-      payload.append("firstName", formData.firstName);
-      payload.append("lastName", formData.lastName);
-      payload.append("email", formData.email);
-      payload.append("companyName", formData.organization);
-      payload.append("numberOfProviders", formData.providerCount);
-      payload.append("organizationType", "Credentialing services");
-      payload.append("howDidYouHear", formData.howDidYouHear);
-      payload.append("formType", "Talk to a specialist");
-      payload.append("smsOptIn", smsOptIn ? "true" : "false");
-      payload.append(
-        "query",
-        `Target payers / specialty: ${formData.targetPayers || "N/A"}`
-      );
-      payload.append(
-        "attribution",
-        JSON.stringify({ first_touch: firstTouch, last_touch: lastTouch })
-      );
-      if (lastTouch?.gclid) payload.append("gclid", lastTouch.gclid);
-      if (lastTouch?.gbraid) payload.append("gbraid", lastTouch.gbraid);
-      if (lastTouch?.wbraid) payload.append("wbraid", lastTouch.wbraid);
-      if (lastTouch?.utm_source) payload.append("utm_source", lastTouch.utm_source);
-      if (lastTouch?.utm_medium) payload.append("utm_medium", lastTouch.utm_medium);
-      if (lastTouch?.utm_campaign)
-        payload.append("utm_campaign", lastTouch.utm_campaign);
-      if (lastTouch?.utm_term) payload.append("utm_term", lastTouch.utm_term);
-      if (lastTouch?.utm_content)
-        payload.append("utm_content", lastTouch.utm_content);
-      if (lastTouch?.landing_page)
-        payload.append("landing_page", lastTouch.landing_page);
-      if (lastTouch?.referrer) payload.append("referrer", lastTouch.referrer);
-      if (firstTouch?.utm_source)
-        payload.append("first_touch_source", firstTouch.utm_source);
-      if (firstTouch?.utm_campaign)
-        payload.append("first_touch_campaign", firstTouch.utm_campaign);
-      if (firstTouch?.landing_page)
-        payload.append("first_touch_landing_page", firstTouch.landing_page);
+      const fields = {
+        firstName: formData.firstName,
+        lastName: formData.lastName,
+        email: formData.email,
+        companyName: formData.organization,
+        numberOfProviders: formData.providerCount,
+        organizationType: "Credentialing services",
+        howDidYouHear: formData.howDidYouHear,
+        formType: "Talk to a specialist",
+        smsOptIn: smsOptIn ? "true" : "false",
+        query: `Target payers / specialty: ${formData.targetPayers || "N/A"}`,
+        attribution: JSON.stringify({ first_touch: firstTouch, last_touch: lastTouch }),
+      };
+      if (lastTouch?.gclid) fields.gclid = lastTouch.gclid;
+      if (lastTouch?.gbraid) fields.gbraid = lastTouch.gbraid;
+      if (lastTouch?.wbraid) fields.wbraid = lastTouch.wbraid;
+      if (lastTouch?.utm_source) fields.utm_source = lastTouch.utm_source;
+      if (lastTouch?.utm_medium) fields.utm_medium = lastTouch.utm_medium;
+      if (lastTouch?.utm_campaign) fields.utm_campaign = lastTouch.utm_campaign;
+      if (lastTouch?.utm_term) fields.utm_term = lastTouch.utm_term;
+      if (lastTouch?.utm_content) fields.utm_content = lastTouch.utm_content;
+      if (lastTouch?.landing_page) fields.landing_page = lastTouch.landing_page;
+      if (lastTouch?.referrer) fields.referrer = lastTouch.referrer;
+      if (firstTouch?.utm_source) fields.first_touch_source = firstTouch.utm_source;
+      if (firstTouch?.utm_campaign) fields.first_touch_campaign = firstTouch.utm_campaign;
+      if (firstTouch?.landing_page) fields.first_touch_landing_page = firstTouch.landing_page;
 
-      const response = await fetch(
-        "https://hooks.zapier.com/hooks/catch/27515226/4ytw9iy/",
-        {
-          method: "POST",
-          body: payload,
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-      }
+      await postLead(fields);
 
       // Conversion fires before scheduling — abandoning the picker is fine
       pushDataLayer({

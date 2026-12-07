@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { postLead } from '@/lib/leadSubmit';
 
 export default function GetStartedClient() {
   const router = useRouter();
@@ -28,39 +29,17 @@ export default function GetStartedClient() {
       const firstName = nameParts[0] || formData.fullName;
       const lastName = nameParts.slice(1).join(' ') || '';
 
-      // Map fields to match ContactForm structure
-      const formDataToSend = new FormData();
-      formDataToSend.append('firstName', firstName);
-      formDataToSend.append('lastName', lastName);
-      formDataToSend.append('email', formData.email);
-      formDataToSend.append('companyName', formData.organization);
-      formDataToSend.append('numberOfProviders', formData.providers);
-      formDataToSend.append('organizationType', ''); // Not collected in this form
-      formDataToSend.append('howDidYouHear', 'Get Started Page'); // Track source
-      formDataToSend.append('query', formData.message || '');
-
-      const response = await fetch('https://hooks.zapier.com/hooks/catch/27515226/4ytw9iy/', {
-        method: 'POST',
-        body: formDataToSend,
+      await postLead({
+        firstName,
+        lastName,
+        email: formData.email,
+        companyName: formData.organization,
+        numberOfProviders: formData.providers,
+        organizationType: '',
+        howDidYouHear: 'Get Started Page',
+        query: formData.message || '',
       });
 
-      if (response.ok) {
-        setFormData({
-          fullName: '',
-          email: '',
-          organization: '',
-          providers: '1 - 10 Providers',
-          message: ''
-        });
-        router.push('/thank-you');
-      } else {
-        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-      }
-    } catch (error) {
-      console.error('Fetch error:', error);
-      console.log('Form submission data:', formData);
-      setAlert('✅ Form data captured successfully! We will be in touch soon.');
-      // Reset form even on error (for testing)
       setFormData({
         fullName: '',
         email: '',
@@ -68,6 +47,10 @@ export default function GetStartedClient() {
         providers: '1 - 10 Providers',
         message: ''
       });
+      router.push('/thank-you');
+    } catch (error) {
+      console.error('Fetch error:', error);
+      setAlert('Something went wrong while submitting. Please try again in a moment.');
     } finally {
       setIsSubmitting(false);
     }

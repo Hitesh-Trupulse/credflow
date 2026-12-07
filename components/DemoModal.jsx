@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { X, CheckCircle, Loader2 } from "lucide-react";
 import { Button } from "./ui/button";
+import { postLead } from "@/lib/leadSubmit";
 
 const PLAN_TYPE_LABELS = {
   "medicare-advantage": "Medicare Advantage",
@@ -35,35 +36,19 @@ export default function DemoModal({ open, onOpenChange, type = "demo" }) {
       // Field names match the shared Zap's expected schema (see LeadContactForm/ContactForm).
       // This modal doesn't collect a last name, provider count, or "how did you hear" answer,
       // so those are sent blank rather than guessed.
-      const payload = new FormData();
-      payload.append("firstName", formData.name);
-      payload.append("lastName", "");
-      payload.append("email", formData.email);
-      payload.append("companyName", formData.organization);
-      payload.append("numberOfProviders", "");
-      payload.append(
-        "organizationType",
-        PLAN_TYPE_LABELS[formData.planType] || formData.planType
-      );
-      payload.append("howDidYouHear", "");
-      payload.append(
-        "formType",
-        type === "demo" ? "Payers - Request a demo" : "Payers - Request a free audit report"
-      );
-      payload.append("smsOptIn", "false");
-      payload.append("query", formData.message || "N/A");
-
-      const response = await fetch(
-        "https://hooks.zapier.com/hooks/catch/27515226/4ytw9iy/",
-        {
-          method: "POST",
-          body: payload,
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-      }
+      await postLead({
+        firstName: formData.name,
+        lastName: "",
+        email: formData.email,
+        companyName: formData.organization,
+        numberOfProviders: "",
+        organizationType: PLAN_TYPE_LABELS[formData.planType] || formData.planType,
+        howDidYouHear: "",
+        formType:
+          type === "demo" ? "Payers - Request a demo" : "Payers - Request a free audit report",
+        smsOptIn: "false",
+        query: formData.message || "N/A",
+      });
 
       setSubmitting(false);
       setSubmitted(true);

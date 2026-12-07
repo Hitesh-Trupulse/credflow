@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { FaX } from "react-icons/fa6";
 import SchedulingModal from "@/components/SchedulingModal";
+import { postLead } from "@/lib/leadSubmit";
 
 const ContactForm = ({ 
   isOpen = false, 
@@ -46,43 +47,33 @@ const ContactForm = ({
     const { firstName, lastName, email, companyName, numberOfProviders, organizationType, howDidYouHear, query } = formData;
 
     try {
-      // Try with FormData instead of JSON to avoid CORS issues
-      const formDataToSend = new FormData();
-      formDataToSend.append('firstName', firstName);
-      formDataToSend.append('lastName', lastName);
-      formDataToSend.append('email', email);
-      formDataToSend.append('companyName', companyName);
-      formDataToSend.append('numberOfProviders', numberOfProviders);
-      formDataToSend.append('organizationType', organizationType);
-      formDataToSend.append('howDidYouHear', howDidYouHear);
-      formDataToSend.append('query', query);
-      formDataToSend.append('formType', 'Book a demo');
-      formDataToSend.append('smsOptIn', smsOptIn ? 'true' : 'false');
-
-      const response = await fetch('https://hooks.zapier.com/hooks/catch/27515226/4ytw9iy/', {
-        method: 'POST',
-        body: formDataToSend, // Use FormData instead of JSON
-        // No Content-Type header - let browser set it automatically
+      await postLead({
+        firstName,
+        lastName,
+        email,
+        companyName,
+        numberOfProviders,
+        organizationType,
+        howDidYouHear,
+        query,
+        formType: "Book a demo",
+        smsOptIn: smsOptIn ? "true" : "false",
       });
 
-      if (response.ok) {
-        setFormData({
-          firstName: '',
-          lastName: '',
-          email: '',
-          companyName: '',
-          numberOfProviders: '',
-          organizationType: '',
-          howDidYouHear: '',
-          query: ''
-        });
-        setSmsOptIn(false);
-        setAlert('Thanks for reaching out! Pick a time below — or close and we will follow up.');
-        setShowScheduler(true);
-        onClose(); // close contact form; scheduler stays open via portal
-      } else {
-        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-      }
+      setFormData({
+        firstName: '',
+        lastName: '',
+        email: '',
+        companyName: '',
+        numberOfProviders: '',
+        organizationType: '',
+        howDidYouHear: '',
+        query: ''
+      });
+      setSmsOptIn(false);
+      setAlert('Thanks for reaching out! Pick a time below — or close and we will follow up.');
+      setShowScheduler(true);
+      onClose();
     } catch (error) {
       console.error('Fetch error:', error);
       

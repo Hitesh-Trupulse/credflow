@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
+import { leadRejection } from "@/lib/leadGuard";
 import { normalizeLeadPhone } from "@/lib/phone";
 
-const ZAPIER_HOOK = "https://hooks.zapier.com/hooks/catch/27515226/4ytw9iy/";
+const ZAPIER_HOOK = process.env.ZAPIER_WEBHOOK_URL;
 
 function asText(value) {
   if (value === null || value === undefined) return "";
@@ -185,9 +186,29 @@ function toZapierFormData(payload) {
   return body;
 }
 
+/** Same field names the browser used to post straight to Zapier. */
+function toRawFormData(payload) {
+  const body = new FormData();
+  Object.entries(payload).forEach(([key, value]) => {
+    if (key === "leadProfile" || key === "phoneCountry" || key === "submitted_at") return;
+    if (key === "phone" && !asText(value)) return;
+    if (value == null) return;
+    body.append(key, typeof value === "object" ? JSON.stringify(value) : asText(value));
+  });
+  appendSubmittedAt(body, payload);
+  return body;
+}
+
+function stampLeadToken(body) {
+  const token = process.env.ZAPIER_LEAD_TOKEN;
+  if (token) body.append("lead_token", token);
+  return body;
+}
+
 /**
  * Server-side lead POST. The browser calls this so a failed upstream
  * response can reject the promise (JSON POST to Zapier is a CORS preflight).
+ * Junk is rejected here so Zapier never emails it or writes a sheet row.
  */
 export async function POST(request) {
   let payload;
@@ -197,16 +218,37 @@ export async function POST(request) {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
 
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    return NextResponse.json({ error: "Invalid submission." }, { status: 400 });
+  }
+
   const phoneResult = normalizeLeadPhone(payload.phone, payload.phoneCountry);
   if (!phoneResult.ok) {
     return NextResponse.json({ error: phoneResult.message }, { status: 400 });
   }
   payload.phone = phoneResult.phone;
 
+  const rejection = leadRejection(payload);
+  if (rejection) {
+    return NextResponse.json({ error: rejection }, { status: 400 });
+  }
+
+  if (!ZAPIER_HOOK) {
+    console.error("ZAPIER_WEBHOOK_URL is not set");
+    return NextResponse.json(
+      { error: "Upstream request failed" },
+      { status: 502 }
+    );
+  }
+
   try {
+    const body =
+      payload.leadProfile === "raw" ? toRawFormData(payload) : toZapierFormData(payload);
+    stampLeadToken(body);
+
     const res = await fetch(ZAPIER_HOOK, {
       method: "POST",
-      body: toZapierFormData(payload),
+      body,
     });
 
     if (!res.ok) {
