@@ -14,6 +14,7 @@ import {
   CONSENT_DENIED_REGIONS,
 } from "@/lib/consentRegions";
 import { attributionHeadScript } from "@/lib/landing/attributionScript";
+import { jsonLd, sitewideSchema } from "@/lib/seo/schema";
 
 const GTM_ID = "GTM-5WPJ7X2T";
 
@@ -70,7 +71,6 @@ export const metadata = {
     description:
       "Your Credentialing & Enrollment AI Agent That Learns Your Process, Follows Your Rules, And Accelerates Provider Onboarding—So Revenue Never Waits.",
     images: ["/images/logoo.png"],
-    creator: "@credflow",
   },
   category: "Healthcare Technology",
 };
@@ -163,59 +163,9 @@ export default async function RootLayout({ children }) {
         <meta name="geo.position" content="36.1627;-86.7816" />
         <meta name="ICBM" content="36.1627, -86.7816" />
 
-        <Script
-          id="structured-data"
+        <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify([
-              {
-                "@context": "https://schema.org",
-                "@type": "Organization",
-                name: "CredFlow AI",
-                url: "https://www.credflow.ai",
-                logo: "https://www.credflow.ai/images/logoo.png",
-                description:
-                  "Your Credentialing & Enrollment AI Agent That Learns Your Process, Follows Your Rules, And Accelerates Provider Onboarding—So Revenue Never Waits.",
-                address: {
-                  "@type": "PostalAddress",
-                  addressCountry: "US",
-                  addressRegion: "Tennessee",
-                  addressLocality: "Nashville",
-                },
-                geo: {
-                  "@type": "GeoCoordinates",
-                  latitude: "36.1627",
-                  longitude: "-86.7816",
-                },
-                sameAs: [
-                  "https://www.linkedin.com/company/credflow",
-                  "https://twitter.com/credflow",
-                ],
-                contactPoint: {
-                  "@type": "ContactPoint",
-                  contactType: "Customer Service",
-                  email: "hello@credflow.ai",
-                },
-              },
-              {
-                "@context": "https://schema.org",
-                "@type": "SoftwareApplication",
-                name: "CredFlow AI",
-                applicationCategory: "BusinessApplication",
-                operatingSystem: "Web",
-                description:
-                  "AI-powered credentialing and enrollment platform that automates provider onboarding processes for healthcare organizations.",
-                featureList: [
-                  "Credentialing / PSV Automation",
-                  "Payer Enrollment",
-                  "Real-Time Monitoring",
-                  "Dashboard Analytics",
-                  "Roster Automation",
-                  "AI Communication Center",
-                ],
-              },
-            ]),
-          }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(sitewideSchema) }}
         />
       </head>
       <body className="antialiased">

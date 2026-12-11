@@ -1,14 +1,7 @@
 import SiteDocument from "@/components/site/SiteDocument";
-import { titles } from "@/lib/site/content";
+import { pageMetadata } from "@/lib/seo/meta";
 
-export const metadata = {
-  title: { absolute: titles.software },
-  description:
-    "AI provider credentialing software and payer enrollment platform for in-house teams.",
-  alternates: {
-    canonical: "https://www.credflow.ai/software",
-  },
-};
+export const metadata = pageMetadata("software", "/software");
 
 export default function SoftwarePage() {
   return <SiteDocument slug="software" />;

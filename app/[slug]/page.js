@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import SiteDocument from "@/components/site/SiteDocument";
-import { pages, titles } from "@/lib/site/content";
+import { pages } from "@/lib/site/content";
+import { pageMetadata } from "@/lib/seo/meta";
 
 const DEDICATED = new Set([
   "software",
@@ -23,12 +24,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   if (!pages[slug] || DEDICATED.has(slug)) return {};
-  return {
-    title: { absolute: titles[slug] || "CredFlow AI" },
-    alternates: {
-      canonical: `https://www.credflow.ai/${slug}`,
-    },
-  };
+  return pageMetadata(slug, `/${slug}`);
 }
 
 export default async function MarketingSlugPage({ params }) {

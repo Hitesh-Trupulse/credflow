@@ -1,14 +1,7 @@
 import SiteDocument from "@/components/site/SiteDocument";
-import { titles } from "@/lib/site/content";
+import { pageMetadata } from "@/lib/seo/meta";
 
-export const metadata = {
-  title: { absolute: titles["privacy-policy"] },
-  description:
-    "CredFlow AI Privacy Policy - How we collect, use, and protect your information.",
-  alternates: {
-    canonical: "https://www.credflow.ai/privacy-policy",
-  },
-};
+export const metadata = pageMetadata("privacy-policy", "/privacy-policy");
 
 export default function PrivacyPolicy() {
   return <SiteDocument slug="privacy-policy" />;

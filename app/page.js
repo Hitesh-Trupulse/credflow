@@ -1,13 +1,7 @@
 import SiteDocument from "@/components/site/SiteDocument";
+import { pageMetadata } from "@/lib/seo/meta";
 
-export const metadata = {
-  title: "CredFlow AI - Healthcare Credentialing Management Software",
-  description:
-    "CredFlow AI automates healthcare provider credentialing, enrollment, and onboarding so medical groups get providers in-network and billing faster.",
-  alternates: {
-    canonical: "https://www.credflow.ai",
-  },
-};
+export const metadata = pageMetadata("index", "/");
 
 export default function Home() {
   return <SiteDocument slug="index" />;

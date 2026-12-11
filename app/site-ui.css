@@ -410,7 +410,7 @@
   background:var(--w05);border:1px solid var(--w10)}
 .cf-site .fitem .ico svg{width:16px;height:16px;stroke:var(--violet-pale);fill:none;stroke-width:1.8;
   stroke-linecap:round;stroke-linejoin:round}
-.cf-site .fitem h4{font-size:.875rem;margin-bottom:2px}
+.cf-site .fitem h4,.cf-site .fitem .card-label{display:block;font-family:'Satoshi','Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:.875rem;font-weight:600;letter-spacing:-.01em;line-height:1.1;margin-bottom:2px}
 .cf-site .fitem small{display:block;font-size:.775rem;color:var(--fg-3);font-weight:300}
 .cf-site .pill{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:0.74rem;font-weight:500;
   padding:var(--pad-v-sm) var(--pad-h-sm);border-radius:var(--r-pill);white-space:nowrap;line-height:1}
@@ -864,7 +864,7 @@
 .cf-site .trust{padding:var(--s8) 0}
 .cf-site .trust .head{display:block;text-align:center;max-width:none;margin:0 auto var(--s7)}
 /* one line, set in the eyebrow's face and size rather than as a display heading */
-.cf-site .trust .head h2.trust-line{max-width:none;margin:0;
+.cf-site .trust .head .trust-line{max-width:none;margin:0;font-size:clamp(22px, calc(17px + 1.3889vw), 37px);
   font-family:'Satoshi','Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
   font-weight:600;letter-spacing:-.02em;text-transform:none;color:var(--fg);
   line-height:1.15;white-space:nowrap}
@@ -1178,8 +1178,8 @@
 .cf-site .cta-in .form{width:100%;max-width:680px;text-align:left}
 .cf-site .form{padding:var(--s7);border:1px solid var(--w10);border-radius:var(--r-l);
   background:var(--surf-1);box-shadow:0 40px 100px -50px #000}
-.cf-site .form h3{margin-bottom:var(--s2)}
-.cf-site .form>form>p{font-size:.875rem;color:var(--fg-3);margin-bottom:var(--s5)}
+.cf-site .form h3,.cf-site .form>form>p.form-label{margin-bottom:var(--s2);font-size:clamp(18px, calc(16.33px + 0.463vw), 23px);font-weight:600;letter-spacing:-.014em;line-height:1.1;color:var(--fg)}
+.cf-site .form>form>p:not(.form-label){font-size:.875rem;color:var(--fg-3);margin-bottom:var(--s5)}
 .cf-site .field{margin-bottom:var(--s4)}
 .cf-site .field label{display:block;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:0.76rem;
   letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3);margin-bottom:var(--s2)}
@@ -1226,8 +1226,8 @@
 .cf-site .ok{display:none;margin-top:var(--s4);padding:var(--s4) var(--s5);
   border-radius:var(--r-m);border:1px solid var(--w10);background:var(--w05)}
 .cf-site .ok:focus{outline:2px solid var(--violet);outline-offset:2px}
-.cf-site .ok h3{margin-bottom:var(--s2)}
-.cf-site .ok p{font-size:.85rem;color:var(--fg-3);line-height:1.55}
+.cf-site .ok h3,.cf-site .ok .ok-title{margin-bottom:var(--s2);font-size:clamp(18px, calc(16.33px + 0.463vw), 23px);font-weight:600;letter-spacing:-.014em;line-height:1.1;color:var(--fg)}
+.cf-site .ok p:not(.ok-title){font-size:.85rem;color:var(--fg-3);line-height:1.55}
 .cf-site .ok.on{display:block}
 
 /* ===========================================================================
@@ -1439,7 +1439,7 @@
 .cf-site .phero-art .ptab{height:100%}
 /* and the type comes up with them, so nothing reads small at full width */
 .cf-site .phero-art .ptab td,.cf-site .phero-art .ptab th{font-size:clamp(.82rem, calc(.72rem + .3vw), 1rem)}
-.cf-site .phero-art .fitem h4{font-size:clamp(1rem, calc(.93rem + .22vw), 1.125rem)}
+.cf-site .phero-art .fitem h4,.cf-site .phero-art .fitem .card-label{font-size:clamp(1rem, calc(.93rem + .22vw), 1.125rem)}
 .cf-site .phero-art .panel-top{font-size:clamp(.86rem, calc(.8rem + .18vw), 1rem)}
 .cf-site .phero-art .form{min-height:0;max-width:660px;margin:0 auto}
 .cf-site .phero-art .form h3,.cf-site .phero-art .form>p{text-align:center}
@@ -1463,8 +1463,9 @@
 .cf-site .phero .lede{margin:0 auto var(--s6);max-width:68ch}
 .cf-site .phero .hero-cta{margin-top:0;justify-content:center}
 @media(max-width:1024px){.cf-site .phero-in{gap:var(--s6)}}
-.cf-site .pdate{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:0.78rem;letter-spacing:.14em;
+.cf-site .pdate,.cf-site .byline{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:0.78rem;letter-spacing:.14em;
   text-transform:uppercase;color:var(--fg-3)}
+.cf-site .byline{text-transform:none;letter-spacing:.02em;margin-top:var(--s3)}
 
 /* ===== generic content blocks ===== */
 .cf-site .blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
@@ -1569,7 +1570,7 @@
 
 /* Figures that sit in columns or count up need to hold their width while the
    digits change; Inter's tabular set does that without the monospace face. */
-.cf-site .stat .num,.cf-site .case-m,.cf-site .dn,.cf-site .dsplit b,.cf-site .ddonut em,.cf-site .dring b,.cf-site .dready-n b,.cf-site .dbv,.cf-site .dvl,.cf-site .dax-row span,.cf-site .dax,.cf-site .dchip,.cf-site .ptab .num-c,.cf-site .meter-h b,.cf-site .tier-n,.cf-site .pdate{
+.cf-site .stat .num,.cf-site .case-m,.cf-site .dn,.cf-site .dsplit b,.cf-site .ddonut em,.cf-site .dring b,.cf-site .dready-n b,.cf-site .dbv,.cf-site .dvl,.cf-site .dax-row span,.cf-site .dax,.cf-site .dchip,.cf-site .ptab .num-c,.cf-site .meter-h b,.cf-site .tier-n,.cf-site .pdate,.cf-site .byline{
   font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1}
 
 .cf-site code,.cf-site kbd,.cf-site samp,.cf-site pre,.cf-site .mono-id{
@@ -1775,7 +1776,7 @@
 .cf-site .toc::-webkit-scrollbar-thumb{background:var(--w10);border-radius:3px}
 .cf-site .toc a.toc-sub{padding-left:var(--s5);font-size:.8rem}
 .cf-site .article.no-toc{grid-template-columns:minmax(0,92ch)}
-.cf-site .toc h4{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:0.76rem;letter-spacing:.14em;
+.cf-site .toc h4,.cf-site .toc .toc-label{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:0.76rem;letter-spacing:.14em;
   text-transform:uppercase;color:var(--fg-3);margin-bottom:var(--s4)}
 .cf-site .toc a{display:block;padding:var(--s2) 0;font-size:.85rem;color:var(--fg-3);line-height:1.45;
   border-left:2px solid transparent;padding-left:var(--s3);
@@ -1982,7 +1983,7 @@
 @keyframes riseIn{from{opacity:0;translate:0 22px}to{opacity:1;translate:none}}
 
 /* inner-page hero content arrives in sequence, replayed on every visit */
-.cf-site .phero .inner>.eyebrow,.cf-site .phero .inner>.pdate{opacity:0;animation:riseIn .8s var(--e-out) .06s forwards}
+.cf-site .phero .inner>.eyebrow,.cf-site .phero .inner>.pdate,.cf-site .phero .inner>.byline{opacity:0;animation:riseIn .8s var(--e-out) .06s forwards}
 .cf-site .phero .inner>.lede{opacity:0;animation:riseIn .85s var(--e-out) .46s forwards}
 .cf-site .phero .inner>.hero-cta{opacity:0;animation:riseIn .85s var(--e-out) .58s forwards}
 

@@ -1,14 +1,7 @@
 import SiteDocument from "@/components/site/SiteDocument";
-import { titles } from "@/lib/site/content";
+import { pageMetadata } from "@/lib/seo/meta";
 
-export const metadata = {
-  title: { absolute: titles["terms-and-conditions"] },
-  description:
-    "CredFlow AI Terms and Conditions - Read our terms of service for using our credentialing platform.",
-  alternates: {
-    canonical: "https://www.credflow.ai/terms-and-conditions",
-  },
-};
+export const metadata = pageMetadata("terms-and-conditions", "/terms-and-conditions");
 
 export default function TermsAndConditions() {
   return <SiteDocument slug="terms-and-conditions" />;

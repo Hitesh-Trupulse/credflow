@@ -1,14 +1,7 @@
 import SiteDocument from "@/components/site/SiteDocument";
-import { titles } from "@/lib/site/content";
+import { pageMetadata } from "@/lib/seo/meta";
 
-export const metadata = {
-  title: { absolute: titles.payers },
-  description:
-    "Payer directory auditing for health plans. CredFlow compares enrollment records against payer-side data.",
-  alternates: {
-    canonical: "https://www.credflow.ai/payers",
-  },
-};
+export const metadata = pageMetadata("payers", "/payers");
 
 export default function PayersPage() {
   return <SiteDocument slug="payers" />;
