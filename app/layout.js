@@ -59,8 +59,8 @@ export const metadata = {
     images: [
       {
         url: "/images/logoo.png",
-        width: 1200,
-        height: 630,
+        width: 790,
+        height: 164,
         alt: "CredFlow AI - Credentialing Made Easy",
       },
     ],
